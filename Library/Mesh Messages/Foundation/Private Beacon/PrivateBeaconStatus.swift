@@ -68,9 +68,9 @@ public struct PrivateBeaconStatus: ConfigResponse {
     /// The maximum value is 42 minutes.
     public init(enabled: Bool, interval: TimeInterval) {
         self.enabled = enabled
-        // Maximum value is 42 minutes = 2560 seconds.
+        // Maximum value is 255 steps = 2550 seconds (42.5 minutes).
         // Minimum value is 10 seconds.
-        self.steps = UInt8(min(2560.0, max(interval, 10.0)) / 10.0)
+        self.steps = UInt8(min(2550.0, max(interval, 10.0)) / 10.0)
     }
     
     /// Creates a Private Beacon Status message with the Random Update Interval State

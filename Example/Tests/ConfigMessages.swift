@@ -112,5 +112,24 @@ class ConfigMessages: XCTestCase {
         XCTAssertEqual(message?.applicationKeyIndexes, [0x456, 0xABC])
         XCTAssertEqual(message?.status, .success)
     }
+    
+    func testDecodingPrivateBeaconSet() {
+        let message = PrivateBeaconSet(parameters: Data(hex: "011E"))
+        
+        XCTAssertNotNil(message)
+        XCTAssertEqual(message?.enabled, true)
+        XCTAssertEqual(message?.steps, 30)
+        XCTAssertEqual(message?.parameters, Data(hex: "011E"))
+    }
+    
+    func testPrivateBeaconIntervalLimits() {
+        let expectedSteps: [(interval: TimeInterval, steps: UInt8)] = [
+            (0, 1), (10, 1), (600, 60), (2549, 254), (2550, 255), (2559, 255), (2560, 255), (5000, 255)
+        ]
+        for (interval, steps) in expectedSteps {
+            XCTAssertEqual(PrivateBeaconSet(enabledWithInterval: interval).steps, steps, "\(interval) s")
+            XCTAssertEqual(PrivateBeaconStatus(enabled: true, interval: interval).steps, steps, "\(interval) s")
+        }
+    }
 
 }

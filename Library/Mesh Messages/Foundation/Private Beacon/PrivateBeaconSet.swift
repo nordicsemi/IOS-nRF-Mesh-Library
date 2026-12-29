@@ -73,9 +73,9 @@ public struct PrivateBeaconSet: AcknowledgedConfigMessage {
     /// The maximum value is 42 minutes.
     public init(enabledWithInterval interval: TimeInterval) {
         self.enabled = true
-        // Maximum value is 42 minutes = 2560 seconds.
+        // Maximum value is 255 steps = 2550 seconds (42.5 minutes).
         // Minimum value is 10 seconds.
-        self.steps = UInt8(min(2560.0, max(interval, 10.0)) / 10.0)
+        self.steps = UInt8(min(2550.0, max(interval, 10.0)) / 10.0)
     }
     
     /// Creates a Private Beacon Set message with the Random Update Interval State
@@ -98,7 +98,7 @@ public struct PrivateBeaconSet: AcknowledgedConfigMessage {
         self.enabled = parameters[0] == 0x01
         
         if parameters.count == 2 {
-            self.steps = parameters[0]
+            self.steps = parameters[1]
         } else {
             self.steps = nil
         }
